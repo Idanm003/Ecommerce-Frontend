@@ -1,0 +1,12 @@
+.message {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.message a {
+  color: var(--primary);
+}

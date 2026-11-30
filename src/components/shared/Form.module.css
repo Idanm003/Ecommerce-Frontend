@@ -1,0 +1,52 @@
+.section {
+  width: 100%;
+  max-width: 480px;
+  margin: 1rem auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--surface);
+}
+
+.wide {
+  max-width: 640px;
+}
+
+.section h1 {
+  margin-top: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.errmsg {
+  background-color: lightpink;
+  color: firebrick;
+  font-weight: bold;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+}
+
+.section a {
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 1.25rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
