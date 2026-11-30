@@ -1,0 +1,8 @@
+.button {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.button:hover {
+  border-color: var(--secondary) !important;
+}
