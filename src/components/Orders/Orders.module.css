@@ -44,6 +44,15 @@
   background-color: var(--hover);
 }
 
+.pendingOrder {
+  border: 2px solid var(--primary);
+  border-left-width: 6px;
+}
+
+.pendingOrder h3 {
+  color: var(--primary);
+}
+
 .order div {
   flex-grow: 1;
 }

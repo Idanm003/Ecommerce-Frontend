@@ -97,7 +97,7 @@ function OrderPage() {
     );
   }
 
-  const { order, items, itemCount } = orderData;
+  const { order, items, itemsCount } = orderData;
   const isPending = order.status === "TEMP";
 
   return (
@@ -137,7 +137,7 @@ function OrderPage() {
 
         <div className={classes.summary}>
           <h2>Summary</h2>
-          <p>Items: {itemCount}</p>
+          <p>Items: {itemsCount}</p>
           <p>Shipping address: {order.shippingAddress}</p>
           <p className={classes.total}>
             Total: {formatPrice(order.totalPrice)}

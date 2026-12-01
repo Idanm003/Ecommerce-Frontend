@@ -12,6 +12,7 @@ function Home() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState(null);
+  const [searchErrMsg, setSearchErrMsg] = useState("");
 
   useEffect(() => {
     getAllItems()
@@ -34,19 +35,21 @@ function Home() {
       return;
     }
 
+    setSearchErrMsg("");
     searchItems(term)
       .then((res) => {
         setSearchTerm(term);
         setSearchResults(res.data);
       })
       .catch(() => {
-        setErrMsg("Search failed. Make sure server is running.");
+        setSearchErrMsg("Search failed. Make sure server is running.");
       });
   };
 
   const clearSearchHandler = () => {
     setSearchTerm("");
     setSearchResults(null);
+    setSearchErrMsg("");
   };
 
   return (
@@ -62,6 +65,7 @@ function Home() {
       <SearchBar onSearchHandler={searchHandler} />
 
       {errMsg && <p className={classes.errmsg}>{errMsg}</p>}
+      {searchErrMsg && <p className={classes.errmsg}>{searchErrMsg}</p>}
 
       {searchResults ? (
         <>

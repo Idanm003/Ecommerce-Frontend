@@ -16,11 +16,7 @@ function Orders() {
 
     getAllOrders(auth)
       .then((res) => {
-        // Newest orders first
-        const sorted = [...res.data].sort(
-          (a, b) => new Date(b.orderDate) - new Date(a.orderDate)
-        );
-        setOrders(sorted);
+        setOrders(res.data);
       })
       .catch(() => setErrMsg("Could not load your orders"))
       .finally(() => setIsLoading(false));
@@ -53,7 +49,12 @@ function Orders() {
             const isPending = order.status === "TEMP";
             return (
               <li key={order.orderId}>
-                <Link to={`/orders/${order.orderId}`} className={classes.order}>
+                <Link
+                  to={`/orders/${order.orderId}`}
+                  className={`${classes.order} ${
+                    isPending ? classes.pendingOrder : ""
+                  }`}
+                >
                   <div>
                     <h3>Order #{order.orderId}</h3>
                     <p>{formatDate(order.orderDate)}</p>

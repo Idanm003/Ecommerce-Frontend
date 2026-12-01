@@ -6,30 +6,43 @@ const FavoritesContext = createContext({});
 
 export const FavoritesProvider = ({ children }) => {
   const { auth } = useContext(AuthContext);
-  const [favoriteIds, setFavoriteIds] = useState([]);
+  const [favorites, setFavorites] = useState({ owner: null, ids: [] });
+
+  const favoriteIds = auth && favorites.owner === auth ? favorites.ids : [];
 
   useEffect(() => {
     if (!auth) return;
 
+    let ignore = false;
+
     getFavorites(auth)
       .then((res) => {
-        setFavoriteIds(res.data.map((item) => item.itemId));
+        if (!ignore) {
+          setFavorites({ owner: auth, ids: res.data.map((item) => item.itemId) });
+        }
       })
       .catch((e) => console.error(e));
+
+    return () => {
+      ignore = true;
+    };
   }, [auth]);
 
   const isFavorite = (itemId) => {
-    return auth ? favoriteIds.includes(itemId) : false;
+    return favoriteIds.includes(itemId);
   };
 
   const toggleFavorite = async (itemId) => {
     try {
       if (isFavorite(itemId)) {
         await removeFavorite(auth, itemId);
-        setFavoriteIds(favoriteIds.filter((id) => id !== itemId));
+        setFavorites({
+          owner: auth,
+          ids: favoriteIds.filter((id) => id !== itemId),
+        });
       } else {
         await addFavorite(auth, itemId);
-        setFavoriteIds([...favoriteIds, itemId]);
+        setFavorites({ owner: auth, ids: [...favoriteIds, itemId] });
       }
     } catch (e) {
       alert(e.response?.data || "Could not update your favorites");
