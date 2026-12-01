@@ -39,7 +39,7 @@ function Login() {
   return (
     <section className={classes.section}>
       <h1>Login</h1>
-      {errMsg && <p className={classes.errMsg}>{errMsg}</p>}
+      {errMsg && <p className={classes.errmsg}>{errMsg}</p>}
 
       <form className={classes.form} onSubmit={handleSubmit}>
         <TextField

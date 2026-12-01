@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect x="25" y="40" width="190" height="55" rx="4" fill="#263238"/>
+  <path d="M25 40h190" stroke="#00e5ff" stroke-width="5"/>
+  <text x="120" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="18" fill="#00e5ff">DDR5</text>
+  <rect x="25" y="95" width="190" height="16" fill="#2e7d32"/>
+  <g stroke="#ffb300" stroke-width="4">
+    <path d="M34 100v11M42 100v11M50 100v11M58 100v11M66 100v11M74 100v11M82 100v11M90 100v11M98 100v11M106 100v11"/>
+    <path d="M130 100v11M138 100v11M146 100v11M154 100v11M162 100v11M170 100v11M178 100v11M186 100v11M194 100v11M202 100v11"/>
+  </g>
+  <rect x="25" y="128" width="190" height="20" rx="4" fill="#455a64"/>
+  <path d="M25 128h190" stroke="#ff6d00" stroke-width="4"/>
+</svg>

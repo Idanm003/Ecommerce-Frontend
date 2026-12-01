@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect x="55" y="15" width="130" height="150" rx="8" fill="#90a4ae"/>
+  <circle cx="120" cy="72" r="42" fill="#cfd8dc"/>
+  <circle cx="120" cy="72" r="32" fill="none" stroke="#b0bec5" stroke-width="2"/>
+  <circle cx="120" cy="72" r="10" fill="#455a64"/>
+  <path d="M166 140L128 80" stroke="#263238" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="166" cy="140" r="9" fill="#263238"/>
+  <g fill="#455a64">
+    <circle cx="65" cy="25" r="3"/>
+    <circle cx="175" cy="25" r="3"/>
+    <circle cx="65" cy="155" r="3"/>
+  </g>
+  <text x="95" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#263238">4TB</text>
+</svg>

@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import { ThemeProvider } from "@mui/material";
-import getTheme from "c:/Users/idanm/OneDrive/Desktop/Frontend/Ecommerce/src/theme";
+import getTheme from "../../theme";
 
 const ThemeModeContext = createContext({});
 

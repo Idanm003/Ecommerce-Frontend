@@ -9,7 +9,7 @@ import {
   showPlaceholderImage,
 } from "../../utils/utils";
 
-function ItemCard() {
+function ItemCard({ item }) {
   const isOutOfStock = item.stock === 0;
 
   return (

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect x="15" y="40" width="210" height="100" rx="12" fill="#263238" stroke="#00e5ff" stroke-width="4"/>
+  <path d="M17 120c50-30 110 20 206-30" fill="none" stroke="#ff6d00" stroke-width="3" opacity="0.7"/>
+  <path d="M155 62c-12 0-18 10-18 22v6c0 10 8 18 18 18s18-8 18-18v-6c0-12-6-22-18-22z" fill="#455a64"/>
+  <path d="M155 62v18" stroke="#263238" stroke-width="2"/>
+  <text x="65" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="18" fill="#00e5ff">XL</text>
+</svg>

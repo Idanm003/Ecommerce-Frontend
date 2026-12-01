@@ -29,7 +29,7 @@ function Home() {
   const searchHandler = (text) => {
     const term = text.trim();
 
-    if (!trim) {
+    if (!term) {
       clearSearchHandler();
       return;
     }

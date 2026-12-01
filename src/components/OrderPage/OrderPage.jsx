@@ -65,7 +65,7 @@ function OrderPage() {
 
   const payHandler = async () => {
     const total = formatPrice(orderData.order.totalPrice);
-    if (!window.confirm("Pay" + total + " for this order?")) return;
+    if (!window.confirm("Pay " + total + " for this order?")) return;
 
     await updateOrder(() => payOrder(auth));
     setIsPaid(true);
@@ -74,7 +74,7 @@ function OrderPage() {
   if (!auth) {
     return (
       <p className={classes.message}>
-        Please <Link to="/login" login></Link> to see your orders.
+        Please <Link to="/login">login</Link> to see your orders.
       </p>
     );
   }
@@ -137,7 +137,7 @@ function OrderPage() {
 
         <div className={classes.summary}>
           <h2>Summary</h2>
-          <p>Items: {itemsCount}</p>
+          <p>Items: {itemCount}</p>
           <p>Shipping address: {order.shippingAddress}</p>
           <p className={classes.total}>
             Total: {formatPrice(order.totalPrice)}

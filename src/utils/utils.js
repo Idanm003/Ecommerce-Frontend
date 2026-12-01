@@ -15,7 +15,7 @@ function formatDate(date = "") {
 
 function showPlaceholderImage(e) {
   e.target.onerror = null;
-  e.target.src = "/item/no-image.svg";
+  e.target.src = "/items/no-image.svg";
 }
 
 export { formatPrice, formatStock, formatDate, showPlaceholderImage };

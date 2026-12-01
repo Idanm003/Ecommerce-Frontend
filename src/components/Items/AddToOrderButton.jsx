@@ -4,7 +4,7 @@ import { Button } from "@mui/material";
 import AuthContext from "../context/AuthProvider";
 import { addItemToOrder } from "../services/api";
 
-function AddToOrderButton() {
+function AddToOrderButton({ item }) {
   const { auth } = useContext(AuthContext);
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
@@ -29,7 +29,7 @@ function AddToOrderButton() {
     setIsAdding(false);
   };
 
-  let label = "Add to orderr";
+  let label = "Add to order";
   if (isOutOfStock) label = "Out of stock";
   if (isAdded) label = "Added to order";
 

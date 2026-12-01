@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <g stroke="#ffb300" stroke-width="4">
+    <path d="M80 30V18M100 30V18M120 30V18M140 30V18M160 30V18"/>
+    <path d="M80 150v12M100 150v12M120 150v12M140 150v12M160 150v12"/>
+    <path d="M60 50H48M60 70H48M60 90H48M60 110H48M60 130H48"/>
+    <path d="M180 50h12M180 70h12M180 90h12M180 110h12M180 130h12"/>
+  </g>
+  <rect x="60" y="30" width="120" height="120" rx="10" fill="#263238"/>
+  <rect x="80" y="50" width="80" height="80" rx="6" fill="#90a4ae"/>
+  <text x="120" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22" fill="#263238">8C</text>
+  <circle cx="72" cy="42" r="4" fill="#00e5ff"/>
+</svg>

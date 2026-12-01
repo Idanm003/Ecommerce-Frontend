@@ -1,7 +1,7 @@
 import classes from "./ItemList.module.css";
 import ItemCard from "./ItemCard";
 
-function ItemList() {
+function ItemList({ items }) {
   return (
     <ul className={classes.list}>
       {items.map((item) => {

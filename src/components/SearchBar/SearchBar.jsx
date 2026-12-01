@@ -9,11 +9,11 @@ function SearchBar({ onSearchHandler }) {
   const [inputValue, setInputValue] = useState("");
   const [suggestions, setSuggestions] = useState([]);
 
-  const searchText = input.inputValue.trim();
-  const showSuggestions = searchText.lenght >= 2;
+  const searchText = inputValue.trim();
+  const showSuggestions = searchText.length >= 2;
 
   useEffect(() => {
-    if (searchText.lenght < 2) return;
+    if (searchText.length < 2) return;
 
     let ignore = false;
 

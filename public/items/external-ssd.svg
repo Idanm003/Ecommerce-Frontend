@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <path d="M120 162c0 10 30 4 52 12" fill="none" stroke="#455a64" stroke-width="4" stroke-linecap="round"/>
+  <rect x="65" y="25" width="110" height="130" rx="18" fill="#263238"/>
+  <rect x="75" y="35" width="90" height="110" rx="12" fill="#37474f"/>
+  <text x="120" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="22" fill="#00e5ff">2TB</text>
+  <path d="M75 118h90" stroke="#ff6d00" stroke-width="4"/>
+  <rect x="110" y="155" width="20" height="8" rx="2" fill="#90a4ae"/>
+</svg>

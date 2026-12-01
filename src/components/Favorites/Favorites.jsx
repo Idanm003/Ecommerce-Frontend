@@ -1,4 +1,10 @@
 import { useContext, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import classes from "./Favorites.module.css";
+import AuthContext from "../context/AuthProvider";
+import FavoritesContext from "../context/FavoritesProvider";
+import ItemList from "../Items/ItemList";
+import { getFavorites } from "../services/api";
 
 function Favorites() {
   const { auth } = useContext(AuthContext);
@@ -21,10 +27,10 @@ function Favorites() {
 
   if (!auth) {
     return (
-      <section className={ClassNames.message}>
+      <section className={classes.message}>
         <h1>Favorites</h1>
         <p>
-          Please <Link to="/login">login</Link> to see your favorite itesm.
+          Please <Link to="/login">login</Link> to see your favorite items.
         </p>
       </section>
     );
