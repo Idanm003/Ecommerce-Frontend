@@ -20,7 +20,7 @@ function AddToOrderButton({ item }) {
 
     setIsAdding(true);
     try {
-      await addItemToOrder(auth, item.itemId);
+      await addItemToOrder(item.itemId);
       setIsAdded(true);
       setTimeout(() => setIsAdded(false), 1500);
     } catch (e) {

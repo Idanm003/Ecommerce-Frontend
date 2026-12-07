@@ -26,7 +26,7 @@ function Profile() {
   useEffect(() => {
     if (!auth) return;
 
-    getProfile(auth)
+    getProfile()
       .then((res) => {
         setProfile(res.data.profile);
         setUsername(res.data.username);
@@ -47,7 +47,7 @@ function Profile() {
   const saveProfileHandler = async (e) => {
     e.preventDefault();
     try {
-      const res = await updateProfile(auth, profile);
+      const res = await updateProfile(profile);
       setProfile(res.data.profile);
       showResult("Your details were saved", "");
     } catch (e) {
@@ -64,8 +64,8 @@ function Profile() {
     }
 
     try {
-      const res = await updateUser(auth, { username: username, password: pwd });
-      login(res.data.jwt);
+      await updateUser({ username: username, password: pwd });
+      login(username);
       setPwd("");
       setConfirmPwd("");
       showResult("Your username and password were updated", "");
@@ -81,7 +81,7 @@ function Profile() {
     if (!isSure) return;
 
     try {
-      await deleteUser(auth);
+      await deleteUser();
       logout();
       navigate("/");
     } catch (e) {

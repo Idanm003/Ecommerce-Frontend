@@ -15,10 +15,13 @@ export const FavoritesProvider = ({ children }) => {
 
     let ignore = false;
 
-    getFavorites(auth)
+    getFavorites()
       .then((res) => {
         if (!ignore) {
-          setFavorites({ owner: auth, ids: res.data.map((item) => item.itemId) });
+          setFavorites({
+            owner: auth,
+            ids: res.data.map((item) => item.itemId),
+          });
         }
       })
       .catch((e) => console.error(e));
@@ -35,13 +38,13 @@ export const FavoritesProvider = ({ children }) => {
   const toggleFavorite = async (itemId) => {
     try {
       if (isFavorite(itemId)) {
-        await removeFavorite(auth, itemId);
+        await removeFavorite(itemId);
         setFavorites({
           owner: auth,
           ids: favoriteIds.filter((id) => id !== itemId),
         });
       } else {
-        await addFavorite(auth, itemId);
+        await addFavorite(itemId);
         setFavorites({ owner: auth, ids: [...favoriteIds, itemId] });
       }
     } catch (e) {

@@ -15,7 +15,7 @@ function Favorites() {
   useEffect(() => {
     if (!auth) return;
 
-    getFavorites(auth)
+    getFavorites()
       .then((res) => {
         setItems(res.data);
       })

@@ -1,31 +1,33 @@
 import { createContext, useEffect, useState } from "react";
-import { getProfile } from "../services/api";
+import { getProfile, logoutUser } from "../services/api";
 
 const AuthContext = createContext({});
 
 export const AuthProvider = ({ children }) => {
-  const [auth, setAuth] = useState(sessionStorage.getItem("jwt"));
-  //make sessionstorage -> cookies in next update
+  const [auth, setAuth] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const login = (jwt) => {
-    sessionStorage.setItem("jwt", jwt);
-    setAuth(jwt);
+  const login = (username) => {
+    setAuth(username);
   };
 
-  const logout = () => {
-    sessionStorage.removeItem("jwt");
+  const logout = async () => {
+    try {
+      await logoutUser();
+    } catch (e) {
+      console.error(e);
+    }
     setAuth(null);
   };
 
   useEffect(() => {
-    if (!auth) return;
+    getProfile()
+      .then((res) => setAuth(res.data.username))
+      .catch(() => setAuth(null))
+      .finally(() => setLoading(false));
+  }, []);
 
-    getProfile(auth).catch((e) => {
-      if (e.response?.status === 403) {
-        logout();
-      }
-    });
-  }, [auth]);
+  if (loading) return null;
 
   return (
     <AuthContext.Provider value={{ auth, login, logout }}>

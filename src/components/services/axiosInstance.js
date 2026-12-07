@@ -2,8 +2,7 @@ import axios from "axios";
 
 const axiosConfig = {
   baseURL: "/",
+  withCredentials: true,
 };
-
-axios.defaults.withCredentials = false;
 
 export const axiosInstance = axios.create(axiosConfig);

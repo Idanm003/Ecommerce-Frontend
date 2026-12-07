@@ -14,7 +14,7 @@ function Orders() {
   useEffect(() => {
     if (!auth) return;
 
-    getAllOrders(auth)
+    getAllOrders()
       .then((res) => {
         setOrders(res.data);
       })

@@ -22,8 +22,8 @@ function Login() {
     };
 
     try {
-      const res = await authenticate(userBody);
-      login(res.data.jwt);
+      await authenticate(userBody);
+      login(username);
       navigate("/");
     } catch (e) {
       if (!e.response) {

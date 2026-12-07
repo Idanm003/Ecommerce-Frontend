@@ -26,7 +26,7 @@ function OrderPage() {
   useEffect(() => {
     if (!auth) return;
 
-    getOrder(auth, orderId)
+    getOrder(orderId)
       .then((res) => {
         setOrderData(res.data);
       })
@@ -52,22 +52,22 @@ function OrderPage() {
   };
 
   const addHandler = (itemId) => {
-    updateOrder(() => addItemToOrder(auth, itemId));
+    updateOrder(() => addItemToOrder(itemId));
   };
 
   const removeHandler = (itemId) => {
-    updateOrder(() => removeItemFromOrder(auth, itemId));
+    updateOrder(() => removeItemFromOrder(itemId));
   };
 
   const deleteHandler = (itemId) => {
-    updateOrder(() => deleteItemFromOrder(auth, itemId));
+    updateOrder(() => deleteItemFromOrder(itemId));
   };
 
   const payHandler = async () => {
     const total = formatPrice(orderData.order.totalPrice);
     if (!window.confirm("Pay " + total + " for this order?")) return;
 
-    await updateOrder(() => payOrder(auth));
+    await updateOrder(() => payOrder());
     setIsPaid(true);
   };
 
