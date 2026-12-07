@@ -10,7 +10,7 @@ This repository is the **frontend**. It works together with the [IM-Tech backend
 - **Main page** – store heading with a picture, a search area and a grid of all items (title, photo, price in USD, stock).
 - **Search** – suggestions appear while typing (after 2 letters). Enter or the Search button shows all matching items, or a "No items found" message.
 - **Item page** – a page for each item, opened by clicking a card or a suggestion.
-- **Sign up / Login / Logout** – create an account with first name, last name, email, phone, country, city, username and password.
+- **Sign up / Login / Logout** – create an account with first name, last name, email, phone, country, city, username and password. Login is kept in a secure HttpOnly cookie.
 - **Favorites** – add or remove items with the heart. Saved in the backend, so they are still there after logging out and back in.
 - **Orders** – "Add to order" creates a pending (TEMP) order. On the order page you can change quantities, remove items and pay. Paying closes the order (CLOSE) and lowers the stock. Removing every item deletes the order. Closed orders are read-only.
 - **Stock** – you can't order more than the stock. Sold-out items show "0 items left in stock".
@@ -32,7 +32,11 @@ This repository is the **frontend**. It works together with the [IM-Tech backend
 ## Project logic
 
 - **Backend connection** – every backend URL is in `src/components/services/api.js`. Vite forwards every `/api` request to `http://localhost:8080` (see `vite.config.js`).
-- **Login** – the backend returns a JWT token. `AuthProvider` keeps it in React state and saves a copy in `sessionStorage`, so refreshing the page keeps you logged in and closing the tab logs you out. Every protected request sends it as `Authorization: Bearer <token>`, and the backend checks it every time. When the app loads with a saved token, it asks the backend once (`GET /api/profile`) and logs out if the token was rejected (for example, expired).
+- **Login (cookies)** – when you log in, the backend saves the JWT token in an **HttpOnly cookie** named `jwt`. The browser stores the cookie and sends it with every request, so the frontend never handles the token. `axiosInstance.js` sets `withCredentials: true`, and the functions in `api.js` don't take a token or build an `Authorization` header.
+  - **Why a cookie and not `sessionStorage`:** JavaScript can't read an HttpOnly cookie, so a script injected into the page (XSS) can't steal the token. A token in `sessionStorage` can be read by any script on the page.
+  - **Knowing who is logged in:** because JavaScript can't read the cookie, `AuthProvider` asks the backend when the app loads (`GET /api/profile`). If it succeeds, it keeps the **username** in React state (`auth`). If it fails, nobody is logged in. Nothing is shown until this check finishes, so pages don't flash "Please login".
+  - **Logout** – `AuthProvider` calls `POST /api/public/logout`, and the backend deletes the cookie.
+  - The cookie lasts 10 hours (the same as the token). You stay logged in after a refresh, in every tab, and after closing and reopening the browser.
 - **Favorites** – `FavoritesProvider` loads the user's favorite item ids after login and shares `isFavorite` and `toggleFavorite` with every page.
 - **Orders** – each user can have one pending order. The order page shows the same layout for pending and closed orders, with edit and pay buttons only for the pending one.
 
