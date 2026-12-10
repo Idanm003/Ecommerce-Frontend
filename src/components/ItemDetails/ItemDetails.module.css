@@ -9,8 +9,9 @@
   aspect-ratio: 1 / 1;
   padding: 3rem;
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 10px;
   background-color: var(--surface);
+  box-shadow: var(--shadow);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -24,11 +25,23 @@
 
 .info a {
   color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.info a:hover {
+  text-decoration: underline;
 }
 
 .addButton {
   max-width: 320px;
   margin-top: 1.5rem;
+}
+
+.addButton :global(.MuiButton-contained.MuiButton-colorPrimary:not(.Mui-disabled)) {
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(255, 109, 0, 0.3);
 }
 
 .titleRow {
@@ -40,13 +53,39 @@
 
 .info h1 {
   font-size: 2.5rem;
-  margin: 1rem 0 0.5rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.info h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  background-color: var(--primary);
 }
 
 .price {
-  font-size: 2rem;
-  font-weight: bold;
+  font-size: 2.4rem;
+  font-weight: 800;
   margin: 0 0 0.5rem;
+}
+
+.stock,
+.noStock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stock::before,
+.noStock::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 .stock {
@@ -55,7 +94,7 @@
 
 .noStock {
   color: var(--danger);
-  font-weight: bold;
+  font-weight: 700;
 }
 
 @media (max-width: 800px) {

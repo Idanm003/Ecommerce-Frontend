@@ -4,8 +4,10 @@
   margin: 1rem auto;
   padding: 2rem;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-top: 4px solid var(--primary);
+  border-radius: 8px;
   background-color: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .wide {
@@ -22,6 +24,12 @@
   gap: 1rem;
 }
 
+.form > :global(.MuiButton-contained.MuiButton-colorPrimary) {
+  margin-top: 0.5rem;
+  font-weight: 800;
+  box-shadow: none;
+}
+
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -29,16 +37,18 @@
 }
 
 .errmsg {
-  background-color: lightpink;
-  color: firebrick;
-  font-weight: bold;
-  padding: 0.75rem;
-  border-radius: 8px;
+  background-color: rgba(221, 44, 0, 0.1);
+  color: var(--danger);
+  border-left: 4px solid var(--danger);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
   margin: 0 0 1rem;
 }
 
 .section a {
   color: var(--primary);
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

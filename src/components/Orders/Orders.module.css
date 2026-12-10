@@ -3,26 +3,29 @@
   text-align: center;
   font-size: 1.1rem;
   color: var(--text-muted);
+  background-color: var(--surface);
   border: 1px dashed var(--border);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .message a {
   color: var(--primary);
+  font-weight: 600;
 }
 
 .errmsg {
-  background-color: lightpink;
-  color: firebrick;
-  font-weight: bold;
-  padding: 0.75rem;
-  border-radius: 8px;
+  background-color: rgba(221, 44, 0, 0.1);
+  color: var(--danger);
+  border-left: 4px solid var(--danger);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.85rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,21 +35,26 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 1.1rem 1.4rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-left: 6px solid var(--border);
+  border-radius: 8px;
   background-color: var(--surface);
+  box-shadow: var(--shadow);
   color: inherit;
   text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .order:hover {
-  background-color: var(--hover);
+  transform: translateY(-2px);
+  border-color: var(--primary);
 }
 
+/* The pending order is first and stands out in orange */
 .pendingOrder {
-  border: 2px solid var(--primary);
-  border-left-width: 6px;
+  border-color: var(--primary);
+  background: linear-gradient(90deg, rgba(255, 109, 0, 0.12) 0%, var(--surface) 60%);
 }
 
 .pendingOrder h3 {
@@ -59,7 +67,7 @@
 
 .order h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .order p {
@@ -68,24 +76,27 @@
 }
 
 .status {
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: bold;
+  padding: 0.25rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
 }
 
 .pending {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: var(--primary);
+  color: #ffffff;
 }
 
 .closed {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: rgba(81, 151, 26, 0.15);
+  color: var(--success);
 }
 
 .total {
-  min-width: 90px;
+  min-width: 100px;
   text-align: right;
-  font-weight: bold;
+  font-size: 1.15rem;
+  font-weight: 800;
 }

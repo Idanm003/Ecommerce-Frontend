@@ -1,3 +1,4 @@
+/* TMS-style product card: white (or dark) card, orange border on hover */
 .card {
   display: flex;
   flex-direction: column;
@@ -5,25 +6,38 @@
   background-color: var(--surface) !important;
   color: var(--text) !important;
   border: 1px solid var(--border);
-  border-radius: 16px !important;
-  transition: transform 0.2s, border-color 0.2s;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   position: relative;
 }
 
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--primary);
+  box-shadow: var(--shadow-hover) !important;
 }
 
 .favorite {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.6rem;
+  right: 0.6rem;
   z-index: 1;
 }
 
 .actions {
   padding: 0 1rem 1rem;
+}
+
+/* "Add to order": charcoal button that turns orange, like the TMS cart buttons */
+.actions :global(.MuiButton-contained.MuiButton-colorPrimary:not(.Mui-disabled)) {
+  background-color: var(--cta);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+.actions :global(.MuiButton-contained.MuiButton-colorPrimary:not(.Mui-disabled):hover) {
+  background-color: var(--primary);
 }
 
 .link {
@@ -37,7 +51,7 @@
 .imageBox {
   aspect-ratio: 4 / 3;
   padding: 1.5rem;
-  background-color: var(--hover);
+  background-color: var(--surface);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -47,6 +61,11 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.card:hover .imageBox img {
+  transform: scale(1.06);
 }
 
 .soldOut {
@@ -55,16 +74,19 @@
 }
 
 .details {
-  padding: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.3rem;
   flex-grow: 1;
 }
 
 .details h3 {
   margin: 0;
   font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .details p {
@@ -72,19 +94,34 @@
 }
 
 .price {
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.stock,
+.noStock {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.stock::before,
+.noStock::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 .stock {
   color: var(--success);
-  font-size: 0.9rem;
 }
 
 .noStock {
   color: var(--danger);
-  font-size: 0.9rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 @media (max-width: 600px) {
@@ -101,11 +138,11 @@
   }
 
   .price {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 
   .stock,
   .noStock {
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 }

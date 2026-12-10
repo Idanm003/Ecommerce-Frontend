@@ -2,10 +2,36 @@
   display: flex;
   gap: 0.75rem;
   margin-bottom: 2rem;
+  padding: 0.5rem;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease;
+}
+
+.search:focus-within {
+  border-color: var(--primary);
 }
 
 .input {
   flex-grow: 1;
+}
+
+/* the MUI text field inside the bar: no own border, the bar has one */
+.input :global(.MuiOutlinedInput-notchedOutline) {
+  border: none;
+}
+
+.input :global(.MuiOutlinedInput-root) {
+  font-size: 1.05rem;
+}
+
+.search > :global(.MuiButton-root) {
+  min-width: 140px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 @media (max-width: 600px) {
